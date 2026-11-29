@@ -13,6 +13,7 @@ class ContactControllerTest extends WebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('h1', 'Formulaire de contact');
     }
+
     public function testContactFormSubmission(): void
     {
         $client = static::createClient();
@@ -21,7 +22,7 @@ class ContactControllerTest extends WebTestCase
             'form[firstName]' => 'John',
             'form[name]' => 'Doe',
             'form[email]' => 'john@example.com',
-            'form[message]' => 'Test message'
+            'form[message]' => 'Test message',
         ]);
         $this->assertResponseRedirects('/contact/success');
     }
