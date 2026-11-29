@@ -41,7 +41,7 @@ final class MainController extends AbstractController
         throw new \LogicException('This method can be blank - it will be intercepted by the logout key on your firewall.');
     }
 
-    #[Route('', name: 'index')]
+    #[Route('/contact', name: 'index')]
     public function index(Request $request, EntityManagerInterface $em): Response
     {
         $contact = new Contact();
@@ -49,6 +49,7 @@ final class MainController extends AbstractController
         $form = $this->createFormBuilder($contact)
             ->add('firstName', null, ['label' => 'Prénom'])
             ->add('name', null, ['label' => 'Nom'])
+            ->add('email', null, ['label' => "Email"])
             ->add('message', null, ['label' => 'Message'])
             ->add('send', SubmitType::class, ['label' => 'Envoyer'])
             ->getForm();
@@ -62,7 +63,7 @@ final class MainController extends AbstractController
             $em->persist($contact);
             $em->flush();
 
-            return $this->redirectToRoute('main_index');
+            return $this->redirectToRoute('main_success');
         }
 
         return $this->render('main/index.html.twig', [
@@ -78,5 +79,11 @@ final class MainController extends AbstractController
         return $this->render('main/list.html.twig', [
             'contacts' => $contacts,
         ]);
+    }
+
+    #[Route('/contact/success', name: 'success')]
+    public function success(): Response
+    {
+        return $this->render('main/success.html.twig');
     }
 }

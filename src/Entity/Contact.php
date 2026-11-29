@@ -20,6 +20,9 @@ class Contact
     #[ORM\Column(length: 50)]
     private ?string $name = null;
 
+    #[ORM\Column(length: 50)]
+    private ?string $email = null;
+
     #[ORM\Column(type: Types::TEXT)]
     private ?string $message = null;
 
@@ -49,6 +52,18 @@ class Contact
     public function getName(): ?string
     {
         return $this->name;
+    }
+
+    public function setEmail(string $email): static
+    {
+        $this->email = $email;
+
+        return $this;
+    }
+
+        public function getEmail(): ?string
+    {
+        return $this->email;
     }
 
     public function setName(string $name): static
