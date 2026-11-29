@@ -83,3 +83,11 @@ jobs:
 
       - name: Install dependencies
         run: composer install --prefer-dist --no-progress
+
+      - name: Cache Symfony
+        uses: actions/cache@v3
+        with:
+          path: |
+            var/cache
+            public/build
+          key: ${{ runner.os }}-symfony-${{ hashFiles('**/composer.lock') }}
