@@ -41,7 +41,6 @@ jobs:
 
       - name: Setup test database
         env:
-          APP_ENV: test
           DATABASE_URL: mysql://symfony:symfony@127.0.0.1:3306/symfony_test
         run: |
           php bin/console doctrine:migrations:migrate --no-interaction
@@ -49,8 +48,7 @@ jobs:
 
       - name: Run tests with coverage
         env:
-          APP_ENV: test
-          DATABASE_URL: mysql://symfony:symfony@127.0.0.1:3306/symfony_test
+          DATABASE_URL: mysql://symfony:symfony@127.0.0.1:3306/symfony
         run: |
           php bin/phpunit --coverage-text --coverage-clover=coverage.xml
 
